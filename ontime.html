@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On Time Software Solutions</title>
+    <style>
+        :root {
+            --primary: #1e4d3b; /* Deep green from flow chart */
+            --secondary: #e8a855; /* Gold/Orange accent from logo */
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        header {
+            margin-top: 70px;
+            background: linear-gradient(rgba(30, 77, 59, 0.9), rgba(30, 77, 59, 0.8)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p.subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            min-width: 200px;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Flow Chart */
+        .flow-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 3rem;
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 50px;
+        }
+
+        .flow-step {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .flow-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+            font-size: 2rem;
+        }
+
+        .flow-arrow {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .team-role {
+            color: var(--secondary);
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        /* Financials */
+        .chart-container {
+            background: var(--primary);
+            color: white;
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .growth-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+        }
+
+        .growth-stats h2 {
+            font-size: 3rem;
+            color: var(--secondary);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .flow-container { flex-direction: column; border-radius: 15px; }
+            .flow-arrow { transform: rotate(90deg); margin: 1rem 0; }
+            .nav-links { display: none; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🕒 On Time</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#tech">Technology</a></li>
+            <li><a href="#team">Leadership</a></li>
+            <li><a href="#financials">Growth</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <h1>On Time Software Solutions</h1>
+        <p class="subtitle">Smart Software. On Time. Every Time.</p>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.2rem;">Empowering businesses with cutting-edge delivery software that transforms logistics operations, making every delivery faster, smarter, and more reliable through modern technology.</p>
+        
+        <div class="hero-stats">
+            <div class="stat-box">
+                <h3>Founded</h3>
+                <p>2020 | Vienna, VA</p>
+            </div>
+            <div class="stat-box">
+                <h3>Target ARR</h3>
+                <p>$10M by 2028</p>
+            </div>
+            <div class="stat-box">
+                <h3>Client Success</h3>
+                <p>95%+ Satisfaction</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">Our Journey & Objectives</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Company History</h3>
+                <br>
+                <div class="timeline-item">
+                    <div class="timeline-year">2020 — Founded</div>
+                    <p>Established in Vienna, VA during COVID-19. Built first delivery tracking system for small local businesses.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2021 — Product Expansion</div>
+                    <p>Launched route optimization software, mobile apps, cloud-based logistics, and customer management tools.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2022 — Technology Leap</div>
+                    <p>Partnered with regional companies. Introduced real-time GPS tracking, automated notifications, and AI route planning.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Today — Growing Strong</div>
+                    <p>Recognized as an innovative delivery software leader, helping businesses deliver faster, safer, and smarter.</p>
+                </div>
+            </div>
+            <div class="grid-2" style="grid-template-columns: 1fr; gap: 1rem;">
+                <div class="card">
+                    <h3>Expand Market Reach</h3>
+                    <p>Scale from regional partners to national enterprise clients by 2027.</p>
+                </div>
+                <div class="card">
+                    <h3>Advance AI Capabilities</h3>
+                    <p>Continuously enhance AI-powered route optimization and predictive analytics.</p>
+                </div>
+                <div class="card">
+                    <h3>Our Purpose</h3>
+                    <p>Bridging the gap between outdated logistics and the modern, connected world.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" style="background: var(--light);">
+        <h2 class="section-title">Technology & Infrastructure</h2>
+        <div class="grid-4">
+            <div class="card">
+                <h3 style="font-size: 2rem;">📱</h3>
+                <h3>Mobile Apps</h3>
+                <p>iOS & Android applications designed specifically for drivers and end customers.</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 2rem;">☁️</h3>
+                <h3>Cloud Platform</h3>
+                <p>Highly scalable AWS-hosted logistics and data management platform.</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 2rem;">🤖</h3>
+                <h3>AI & Emerging Tech</h3>
+                <p>Advanced machine learning for intelligent route planning and demand forecasting.</p>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 2rem;">📡</h3>
+                <h3>Equipment & IoT</h3>
+                <p>Integrated GPS hardware, scanners, and connected delivery devices.</p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin-top: 4rem; color: var(--primary);">IT Flow Map</h3>
+        <p style="text-align: center; max-width: 800px; margin: 1rem auto;">Every delivery begins with a customer order and flows through On Time's integrated cloud infrastructure, ensuring a seamless end-to-end technology experience.</p>
+        
+        <div class="flow-container">
+            <div class="flow-step">
+                <div class="flow-icon">🛒</div>
+                <strong>Customer Order</strong>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step">
+                <div class="flow-icon">☁️</div>
+                <strong>Cloud Processing</strong>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step">
+                <div class="flow-icon">🧠</div>
+                <strong>AI Route Plan</strong>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step">
+                <div class="flow-icon">🚚</div>
+                <strong>Driver Assignment</strong>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step">
+                <div class="flow-icon">📍</div>
+                <strong>Live GPS Updates</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <h2 class="section-title">Executive Leadership</h2>
+        <div class="team-grid" style="margin-bottom: 2rem;">
+            <div class="team-member" style="border-top: 4px solid var(--secondary);">
+                <h3>Mariany Lana</h3>
+                <div class="team-role">Chief Executive Officer (CEO)</div>
+            </div>
+            <div class="team-member" style="border-top: 4px solid var(--primary);">
+                <h3>Jessica Silva</h3>
+                <div class="team-role">Chief Technology Officer (CTO)</div>
+            </div>
+            <div class="team-member" style="border-top: 4px solid var(--primary);">
+                <h3>Renan Borba</h3>
+                <div class="team-role">Chief Financial Officer (CFO)</div>
+            </div>
+            <div class="team-member" style="border-top: 4px solid var(--primary);">
+                <h3>Yusuf Yildirim</h3>
+                <div class="team-role">Chief Operating Officer (COO)</div>
+            </div>
+        </div>
+        
+        <h3 style="text-align: center; margin: 3rem 0 2rem 0; color: var(--gray);">Key Management & Specialists</h3>
+        <div class="team-grid">
+            <div class="team-member">
+                <h4>Ana Carolina</h4>
+                <p style="font-size: 0.9rem; color: var(--gray);">Development Manager</p>
+            </div>
+            <div class="team-member">
+                <h4>Fernanda Dias</h4>
+                <p style="font-size: 0.9rem; color: var(--gray);">HR Manager</p>
+            </div>
+            <div class="team-member">
+                <h4>Elenice Barros</h4>
+                <p style="font-size: 0.9rem; color: var(--gray);">Customer Success Manager</p>
+            </div>
+            <div class="team-member">
+                <h4>Shahid Manzoor</h4>
+                <p style="font-size: 0.9rem; color: var(--gray);">Software Developer</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="financials">
+        <div class="chart-container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Projected Sales (2026–2030)</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 3rem;">A strong growth trajectory driven by national expansion and AI-driven logistics solutions.</p>
+            
+            <div class="growth-stats">
+                <div>
+                    <h2>$2.5M</h2>
+                    <p>2026 Starting Revenue</p>
+                </div>
+                <div>
+                    <h2>5x</h2>
+                    <p>Growth Multiplier</p>
+                </div>
+                <div>
+                    <h2>$13.5M</h2>
+                    <p>2030 Revenue Target</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 On Time Software Solutions. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #aaa;">Smart Software. On Time. Every Time.</p>
+    </footer>
+
+</body>
+</html>
